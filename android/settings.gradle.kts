@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "LunaAndroid"
 include(":app")
+include(":core")

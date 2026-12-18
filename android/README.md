@@ -1,6 +1,6 @@
-# Luna Android – Stufe 0
+# Luna Android
 
-Dieser Bereich enthält derzeit nur die reproduzierbare Build-Umgebung, die Bestandsinventur und synthetische Golden-Tests. Die minimale APK hat noch keine Luna-Funktionen und keinen Startbildschirm. Sie dient ausschließlich als Build-Nachweis für Stufe 0.
+Dieser Bereich enthält die reproduzierbare Build-Umgebung aus Stufe 0, die Bestandsinventur und synthetische Golden-Tests sowie den nativen SQLite-Kern aus Stufe 1. Die APK hat noch keine Oberfläche und keinen Startbildschirm. Sie ist ein technischer Zwischenstand, kein fertiges Luna-Produkt.
 
 ## Festgelegte Versionen
 
@@ -8,6 +8,7 @@ Dieser Bereich enthält derzeit nur die reproduzierbare Build-Umgebung, die Best
 - Temurin JDK 17.0.21.1+2
 - Gradle 8.9
 - Android Gradle Plugin 8.7.3
+- Kotlin 2.0.21
 - Android Command-line Tools 11076708
 - compileSdk 35 und Build-Tools 35.0.0
 - platform-tools 37.0.4
@@ -66,3 +67,11 @@ python3 tools/verify_stage0.py \
 ```
 
 Weitere Grenzen und Befunde stehen in `stage0/README.md`.
+
+## Stage 1 prüfen
+
+```sh
+./gradlew :core:test :app:assembleDebug :app:lintDebug --no-daemon
+```
+
+Stufe 1 enthält den nativen SQLite-Kern, den Android-Adapter, die Datenbankkopie und den synthetischen Zahnrad-Test. Details, Testergebnisse und Grenzen stehen in `stage1/README.md`.
