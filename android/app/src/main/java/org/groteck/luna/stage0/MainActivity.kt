@@ -22,6 +22,7 @@ import org.groteck.luna.core.LunaStore
 import java.util.concurrent.Executors
 
 class MainActivity : Activity() {
+    private lateinit var contentScroll: ScrollView
     private lateinit var content: LinearLayout
     private lateinit var decision: LinearLayout
     private lateinit var decisionCancel: Button
@@ -34,6 +35,7 @@ class MainActivity : Activity() {
     private val executor = Executors.newSingleThreadExecutor()
     private val handler = Handler(Looper.getMainLooper())
     private val messages = mutableListOf<ChatMessage>()
+    private var chatCard: LinearLayout? = null
     private var overview: LunaOverview? = null
     private var overviewFailed = false
     private var busy = false
@@ -42,6 +44,7 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        contentScroll = findViewById(R.id.content_scroll)
         content = findViewById(R.id.content)
         decision = findViewById(R.id.decision)
         decisionCancel = findViewById(R.id.decision_cancel)
@@ -53,12 +56,14 @@ class MainActivity : Activity() {
         restoreMessages(savedInstanceState)
         setupActions()
         renderContent()
+        scrollToChatEnd()
         refreshOverview()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         renderContent()
+        scrollToChatEnd()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -165,6 +170,7 @@ class MainActivity : Activity() {
         messageInput.setText("")
         setBusy(true)
         renderContent()
+        scrollToChatEnd()
         async({ controller.submit(text) }) { response ->
             messages += ChatMessage(
                 false,
@@ -172,6 +178,7 @@ class MainActivity : Activity() {
             )
             setBusy(false)
             renderContent()
+            scrollToChatEnd()
             refreshOverview()
         }
     }
@@ -227,6 +234,7 @@ class MainActivity : Activity() {
 
     private fun renderContent() {
         content.removeAllViews()
+        chatCard = null
         val wide = resources.configuration.screenWidthDp >= 840
         content.orientation = if (wide) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
         if (wide) {
@@ -239,6 +247,15 @@ class MainActivity : Activity() {
             buildRightCard(content, null)
         }
         updateDecision()
+    }
+
+    private fun scrollToChatEnd() {
+        val card = chatCard ?: return
+        card.post {
+            if (destroyed || resources.configuration.screenWidthDp >= 840) return@post
+            val target = maxOf(0, card.bottom - contentScroll.height + dp(24))
+            contentScroll.smoothScrollTo(0, target)
+        }
     }
 
     private fun buildLeftCard(parent: LinearLayout, weight: Float?) {
@@ -283,6 +300,7 @@ class MainActivity : Activity() {
 
     private fun buildCenterCard(parent: LinearLayout, weight: Float?) {
         val card = card(parent, weight)
+        chatCard = card
         section(card, "Luna")
         messages.forEach { message ->
             val messageColor = if (message.fromUser) resolveColor(R.color.luna_text) else resolveColor(R.color.luna_purple)
