@@ -1,9 +1,14 @@
 package org.groteck.luna.core
 
+import java.time.Clock
 import java.time.Instant
+import java.time.LocalDate
 import java.util.UUID
 
-class LunaStore(private val driver: SqlDriver) : AutoCloseable {
+class LunaStore(
+    private val driver: SqlDriver,
+    private val clock: Clock = Clock.systemUTC()
+) : AutoCloseable {
     companion object {
         const val CONFIRMED = "bestätigt"
         const val REFUTED = "widerlegt"
@@ -58,20 +63,25 @@ class LunaStore(private val driver: SqlDriver) : AutoCloseable {
         driver.execute("PRAGMA user_version = 3")
     }
 
-    fun ensureEntry(bezeichnung: String, typ: String = "bezugspunkt"): String {
-        val existing = driver.query(
-            "SELECT id FROM eintrag WHERE bezeichnung = ? AND typ = ? AND status != ? ORDER BY rowid DESC LIMIT 1",
-            listOf(bezeichnung, typ, RETIRED)
-        ).firstOrNull()
-        if (existing != null) return existing["id"] as String
+    fun entryId(bezeichnung: String, typ: String = "bezugspunkt"): String? = driver.query(
+        "SELECT id FROM eintrag WHERE bezeichnung = ? AND typ = ? AND status != ? ORDER BY rowid DESC LIMIT 1",
+        listOf(bezeichnung, typ, RETIRED)
+    ).firstOrNull()?.get("id") as String?
+
+    fun ensureEntry(
+        bezeichnung: String,
+        typ: String = "bezugspunkt",
+        quelle: String = "Synthetischer Test"
+    ): String {
+        entryId(bezeichnung, typ)?.let { return it }
         val id = newId()
         driver.execute(
             """INSERT INTO eintrag(
                 fassung, id, bezeichnung, inhalt, typ, status, quelle, zeitpunkt, gilt_unter, entstanden_aus
             ) VALUES (?,?,?,?,?,?,?,?,?,?)""",
             listOf(
-                newId(), id, bezeichnung, "{}", typ, CONFIRMED, "Synthetischer Test",
-                Instant.now().toString(), null, "[]"
+                newId(), id, bezeichnung, "{}", typ, CONFIRMED, quelle,
+                Instant.now(clock).toString(), null, "[]"
             )
         )
         return id
@@ -104,7 +114,7 @@ class LunaStore(private val driver: SqlDriver) : AutoCloseable {
                 id, von, typ, nach, status, quelle, zeitpunkt, entstanden_aus, gilt_unter, kennung
             ) VALUES (?,?,?,?,?,?,?,?,?,?)""",
             listOf(
-                id, von, typ, nach, status, quelle, Instant.now().toString(),
+                id, von, typ, nach, status, quelle, Instant.now(clock).toString(),
                 originJson, null, stableKennung
             )
         )
@@ -144,8 +154,37 @@ class LunaStore(private val driver: SqlDriver) : AutoCloseable {
 
     fun driverFor(drivenName: String): String? = relatedName(drivenName, false)
 
-    fun relationCount(): Long =
-        (driver.query("SELECT COUNT(*) AS count FROM beziehung").first()["count"] as Number).toLong()
+    fun relationCount(): Long = count("SELECT COUNT(*) AS count FROM beziehung")
+
+    fun nodeNames(): List<String> = driver.query(
+        """SELECT bezeichnung FROM eintrag
+        WHERE typ = 'knotenpunkt' AND status != 'veraltet'
+        ORDER BY bezeichnung COLLATE NOCASE"""
+    ).map { it["bezeichnung"] as String }
+
+    fun overview(day: LocalDate = LocalDate.now(clock)): LunaOverview {
+        val date = day.toString()
+        return LunaOverview(
+            nodeCount = count(
+                "SELECT COUNT(DISTINCT id) AS count FROM eintrag WHERE status != ?",
+                listOf(RETIRED)
+            ),
+            relationCount = relationCount(),
+            contradictionCount = count(
+                "SELECT COUNT(*) AS count FROM beziehung WHERE status = ?",
+                listOf(REFUTED)
+            ),
+            entriesToday = count(
+                "SELECT COUNT(*) AS count FROM eintrag WHERE substr(zeitpunkt, 1, 10) = ?",
+                listOf(date)
+            ),
+            relationsToday = count(
+                "SELECT COUNT(*) AS count FROM beziehung WHERE substr(zeitpunkt, 1, 10) = ?",
+                listOf(date)
+            ),
+            nodeNames = nodeNames()
+        )
+    }
 
     fun relationStatus(id: String): String? =
         driver.query("SELECT status FROM beziehung WHERE id = ?", listOf(id)).firstOrNull()?.get("status") as String?
@@ -175,10 +214,22 @@ class LunaStore(private val driver: SqlDriver) : AutoCloseable {
         return driver.query(sql, listOf(name)).firstOrNull()?.get("name") as String?
     }
 
+    private fun count(sql: String, args: List<Any?> = emptyList()): Long =
+        (driver.query(sql, args).first()["count"] as Number).toLong()
+
     private fun newId(): String = UUID.randomUUID().toString()
 
     override fun close() = driver.close()
 }
+
+data class LunaOverview(
+    val nodeCount: Long,
+    val relationCount: Long,
+    val contradictionCount: Long,
+    val entriesToday: Long,
+    val relationsToday: Long,
+    val nodeNames: List<String>
+)
 
 data class RelationWrite(val id: String, val created: Boolean)
 

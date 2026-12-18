@@ -1,12 +1,18 @@
 package org.groteck.luna.core
 
-class GearController(private val store: LunaStore) {
+class GearController(
+    private val store: LunaStore,
+    private val quelle: String = "Synthetischer Test"
+) {
     private data class Candidate(val driver: String, val driven: String, val contradiction: Boolean = false)
 
     private val statement = Regex("^Zahnrad\\s+(.+?)\\s+treibt\\s+Zahnrad\\s+(.+?)\\s+an\\.$")
     private val forwardQuestion = Regex("^Was wird von Zahnrad (.+?) angetrieben\\?$")
     private val reverseQuestion = Regex("^Was treibt Zahnrad (.+?) an\\?$")
     private var candidate: Candidate? = null
+
+    val hasPendingDecision: Boolean
+        get() = candidate != null
 
     fun submit(text: String): GearResponse {
         val trimmed = text.trim()
@@ -35,8 +41,8 @@ class GearController(private val store: LunaStore) {
     private fun confirm(): GearResponse {
         val current = candidate ?: return GearResponse("no_candidate", "Es gibt keinen offenen Kandidaten.")
         val response = store.transaction {
-            val driverId = store.ensureEntry(current.driver)
-            val drivenId = store.ensureEntry(current.driven)
+            val driverId = store.ensureEntry(current.driver, quelle = quelle)
+            val drivenId = store.ensureEntry(current.driven, quelle = quelle)
             if (current.contradiction) {
                 val previous = store.findRelation(driverId, "treibt_an", drivenId)
                     ?: return@transaction GearResponse("no_candidate", "Der ursprüngliche Zusammenhang fehlt.")
@@ -45,12 +51,13 @@ class GearController(private val store: LunaStore) {
                     typ = "treibt_an",
                     nach = drivenId,
                     status = LunaStore.REFUTED,
+                    quelle = quelle,
                     entstandenAus = listOf(previous["id"] as String),
                     kennung = previous["kennung"] as String?
                 )
                 GearResponse("stored", "Widerspruch als neue Fassung gespeichert. Die alte Fassung bleibt erhalten.")
             } else {
-                val result = store.addRelationIfAbsent(driverId, "treibt_an", drivenId)
+                val result = store.addRelationIfAbsent(driverId, "treibt_an", drivenId, quelle = quelle)
                 if (result.created) {
                     GearResponse("stored", "Gespeichert.")
                 } else {

@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.Luna" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">@color/luna_orange</item>
+        <item name="android:statusBarColor">@color/luna_orange</item>
+        <item name="android:navigationBarColor">@color/luna_background</item>
+        <item name="android:windowBackground">@color/luna_background</item>
+    </style>
+</resources>

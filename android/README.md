@@ -1,6 +1,6 @@
 # Luna Android
 
-Dieser Bereich enthält die reproduzierbare Build-Umgebung aus Stufe 0, die Bestandsinventur und synthetische Golden-Tests sowie den nativen SQLite-Kern aus Stufe 1. Die APK hat noch keine Oberfläche und keinen Startbildschirm. Sie ist ein technischer Zwischenstand, kein fertiges Luna-Produkt.
+Dieser Bereich enthält die reproduzierbare Build-Umgebung aus Stufe 0, die Bestandsinventur und synthetische Golden-Tests, den nativen SQLite-Kern aus Stufe 1 sowie die native Oberfläche aus Stufe 2. Die APK hat einen Launcher und eine lokale Bedienoberfläche, ist aber noch ein technischer Zwischenstand und kein fertiges Luna-Produkt.
 
 ## Festgelegte Versionen
 
@@ -75,3 +75,11 @@ Weitere Grenzen und Befunde stehen in `stage0/README.md`.
 ```
 
 Stufe 1 enthält den nativen SQLite-Kern, den Android-Adapter, die Datenbankkopie und den synthetischen Zahnrad-Test. Details, Testergebnisse und Grenzen stehen in `stage1/README.md`.
+
+## Stage 2 prüfen
+
+```sh
+./gradlew :core:test :app:assembleDebug :app:lintDebug --rerun-tasks --no-daemon
+```
+
+Stufe 2 bildet die helle Drive-Vorlage „Originaloberfläche 1.29“ als native Android-Ansicht nach. Chat, ausdrückliche Freigaben, Knotenpunkte und Übersichtszähler sind mit dem SQLite-Kern verbunden. Nicht portierte Bereiche sind in der Oberfläche ausdrücklich gekennzeichnet. Quelle, Testergebnisse und Grenzen stehen in `stage2/README.md`.

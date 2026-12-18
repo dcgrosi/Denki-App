@@ -1,0 +1,488 @@
+package org.groteck.luna.stage0
+
+import android.app.Activity
+import android.app.AlertDialog
+import android.content.res.Configuration
+import android.graphics.Typeface
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
+import android.view.inputmethod.EditorInfo
+import android.widget.Button
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+import org.groteck.luna.core.LunaDialogController
+import org.groteck.luna.core.LunaOverview
+import org.groteck.luna.core.LunaStore
+import java.util.concurrent.Executors
+
+class MainActivity : Activity() {
+    private lateinit var content: LinearLayout
+    private lateinit var decision: LinearLayout
+    private lateinit var decisionCancel: Button
+    private lateinit var messageInput: EditText
+    private lateinit var sendButton: Button
+    private lateinit var bottomNav: LinearLayout
+    private lateinit var store: LunaStore
+    private lateinit var controller: LunaDialogController
+
+    private val executor = Executors.newSingleThreadExecutor()
+    private val handler = Handler(Looper.getMainLooper())
+    private val messages = mutableListOf<ChatMessage>()
+    private var overview: LunaOverview? = null
+    private var overviewFailed = false
+    private var busy = false
+    private var destroyed = false
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+        content = findViewById(R.id.content)
+        decision = findViewById(R.id.decision)
+        decisionCancel = findViewById(R.id.decision_cancel)
+        messageInput = findViewById(R.id.message_input)
+        sendButton = findViewById(R.id.send_button)
+        bottomNav = findViewById(R.id.bottom_nav)
+        store = LunaStore(AndroidSqlDriver(applicationContext))
+        controller = LunaDialogController(store)
+        restoreMessages(savedInstanceState)
+        setupActions()
+        renderContent()
+        refreshOverview()
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        renderContent()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putStringArrayList(
+            "messages",
+            ArrayList(messages.map { (if (it.fromUser) "1:" else "0:") + it.text })
+        )
+        super.onSaveInstanceState(outState)
+    }
+
+    override fun onDestroy() {
+        destroyed = true
+        if (::store.isInitialized) executor.execute { store.close() }
+        executor.shutdown()
+        super.onDestroy()
+    }
+
+    private fun setupActions() {
+        sendButton.setOnClickListener { sendCurrentMessage() }
+        messageInput.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_SEND) {
+                sendCurrentMessage()
+                true
+            } else {
+                false
+            }
+        }
+        decisionCancel.setOnClickListener { sendText("nein") }
+        findViewById<Button>(R.id.dictate_button).setOnClickListener {
+            showNotConnected("Diktieren")
+        }
+        findViewById<Button>(R.id.photo_button).setOnClickListener {
+            showNotConnected("Foto")
+        }
+        buildNavigation()
+    }
+
+    private fun buildNavigation() {
+        bottomNav.removeAllViews()
+        val entries = listOf(
+            "Mehr:", "Lernen", "Texte", "Fotos", "Netz", "Regeln",
+            "Module", "Wörter", "Satzformen", "Einstellungen"
+        )
+        entries.forEach { label ->
+            val button = Button(this).apply {
+                text = label
+                textSize = 12f
+                isAllCaps = false
+                minWidth = dp(72)
+                setOnClickListener { onNavigation(label) }
+            }
+            bottomNav.addView(
+                button,
+                LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                )
+            )
+        }
+    }
+
+    private fun onNavigation(label: String) {
+        when (label) {
+            "Mehr:" -> showInfo(
+                "Hilfe",
+                "Schreib „hilfe“ in den Chat. Gespeichert wird nur nach deiner ausdrücklichen Freigabe."
+            )
+            "Netz" -> showInfo(
+                "Universum",
+                overview?.let { "${it.nodeCount} Knoten · ${it.relationCount} Beziehungen" }
+                    ?: "Der Speicher wird noch gelesen."
+            )
+            "Regeln" -> showInfo(
+                "Regeln",
+                "Speichern nur nach ausdrücklicher Freigabe. Alte Fassungen bleiben erhalten. Alles bleibt lokal."
+            )
+            "Module" -> showInfo(
+                "Module",
+                "Verbunden: lokaler Dialog und SQLite-Speicher.\n\n" +
+                    "Noch nicht portiert: GroCode, Kugel, Winzling, Lernen und Modulimport."
+            )
+            "Einstellungen" -> showInfo(
+                "Einstellungen",
+                "Lokaler Speicher: luna-android.db\nKeine Cloud.\nKeine App-Berechtigungen.\n" +
+                    "Diktieren und Foto sind in dieser Stufe aus."
+            )
+            else -> showNotConnected(label)
+        }
+    }
+
+    private fun sendCurrentMessage() {
+        val text = messageInput.text.toString().trim()
+        if (text.isEmpty()) {
+            messageInput.error = "Bitte schreib eine Nachricht."
+            return
+        }
+        messageInput.error = null
+        sendText(text)
+    }
+
+    private fun sendText(text: String) {
+        if (busy) return
+        messages += ChatMessage(true, text)
+        messageInput.setText("")
+        setBusy(true)
+        renderContent()
+        async({ controller.submit(text) }) { response ->
+            messages += ChatMessage(
+                false,
+                response?.text ?: "Der lokale Vorgang ist fehlgeschlagen. Bitte versuche es erneut."
+            )
+            setBusy(false)
+            renderContent()
+            refreshOverview()
+        }
+    }
+
+    private fun refreshOverview() {
+        async({ store.overview() }) { result ->
+            overview = result
+            overviewFailed = result == null
+            renderContent()
+        }
+    }
+
+    private fun showNodeDialog() {
+        if (busy) return
+        val input = EditText(this).apply {
+            hint = "Name des Knotenpunkts"
+            importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+            setSingleLine()
+            setPadding(dp(16), dp(8), dp(16), dp(8))
+        }
+        AlertDialog.Builder(this)
+            .setTitle("+ neuer Knotenpunkt")
+            .setView(input)
+            .setNegativeButton("abbrechen", null)
+            .setPositiveButton("Speichern") { _, _ ->
+                val name = input.text.toString().trim()
+                setBusy(true)
+                async({ controller.createNode(name) }) { response ->
+                    setBusy(false)
+                    showInfo(
+                        "Knotenpunkt",
+                        response?.text ?: "Der lokale Vorgang ist fehlgeschlagen. Bitte versuche es erneut."
+                    )
+                    renderContent()
+                    refreshOverview()
+                }
+            }
+            .show()
+    }
+
+    private fun setBusy(value: Boolean) {
+        busy = value
+        sendButton.isEnabled = !value
+        messageInput.isEnabled = !value
+        updateDecision()
+    }
+
+    private fun updateDecision() {
+        val pending = controller.hasPendingDecision
+        decision.visibility = if (pending) View.VISIBLE else View.GONE
+        decisionCancel.isEnabled = !busy
+    }
+
+    private fun renderContent() {
+        content.removeAllViews()
+        val wide = resources.configuration.screenWidthDp >= 840
+        content.orientation = if (wide) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
+        if (wide) {
+            buildLeftCard(content, 1.0f)
+            buildCenterCard(content, 1.4f)
+            buildRightCard(content, 1.0f)
+        } else {
+            buildCenterCard(content, null)
+            buildLeftCard(content, null)
+            buildRightCard(content, null)
+        }
+        updateDecision()
+    }
+
+    private fun buildLeftCard(parent: LinearLayout, weight: Float?) {
+        val card = card(parent, weight)
+        button(card, "+ Lernen aus Text / Foto") { showNotConnected("Lernen aus Text / Foto") }
+        section(card, "WARTET AUF DICH")
+        waitTile(
+            card,
+            "Prüfliste",
+            if (controller.hasPendingDecision) "1" else "0"
+        ) {
+            showInfo(
+                "Prüfliste",
+                if (controller.hasPendingDecision) {
+                    "Ein Vorschlag wartet auf deine Entscheidung im Chat."
+                } else {
+                    "Keine offene Freigabe."
+                }
+            )
+        }
+        waitTile(card, "Eingang", "–") { showNotConnected("Modulimport") }
+        waitTile(card, "Vermutungen", "–") { showNotConnected("Vermutungen") }
+        waitTile(card, "Lücken (offene Ziele)", "–") { showNotConnected("Lücken") }
+        waitTile(card, "Doppelt?", "–") { showNotConnected("Duplikatprüfung") }
+        waitTile(card, "Widerspruch", overview?.contradictionCount?.toString() ?: "–") {
+            showInfo(
+                "Widerspruch",
+                overview?.let {
+                    "${it.contradictionCount} widersprochene Fassungen. Alte Fassungen bleiben erhalten."
+                } ?: "Der Speicher wird noch gelesen."
+            )
+        }
+        section(card, "MEINE KNOTENPUNKTE")
+        when {
+            overviewFailed -> text(card, "Knotenpunkte sind nicht lesbar.", color = resolveColor(R.color.luna_red))
+            overview == null -> text(card, "Speicher wird gelesen …", color = resolveColor(R.color.luna_muted))
+            overview!!.nodeNames.isEmpty() -> text(card, "Noch keine Knotenpunkte …")
+            else -> overview!!.nodeNames.forEach { name -> text(card, "• $name") }
+        }
+        button(card, "+ neuer Knotenpunkt") { showNodeDialog() }
+    }
+
+    private fun buildCenterCard(parent: LinearLayout, weight: Float?) {
+        val card = card(parent, weight)
+        section(card, "Luna")
+        messages.forEach { message ->
+            val messageColor = if (message.fromUser) resolveColor(R.color.luna_text) else resolveColor(R.color.luna_purple)
+            text(card, if (message.fromUser) "Du" else "Luna", 12f, messageColor, true)
+            text(card, message.text, 16f, messageColor)
+            space(card)
+        }
+    }
+
+    private fun buildRightCard(parent: LinearLayout, weight: Float?) {
+        val card = card(parent, weight)
+        section(card, "UNIVERSUM")
+        val universeText = when {
+            overviewFailed -> "Speicher nicht lesbar"
+            overview == null -> "Speicher wird gelesen …"
+            else -> "${overview!!.nodeCount} Knoten · ${overview!!.relationCount} Beziehungen\n" +
+                "Netzwerkgrafik noch nicht verbunden"
+        }
+        TextView(this).apply {
+            text = universeText
+            setTextColor(resolveColor(R.color.luna_card))
+            textSize = 16f
+            gravity = Gravity.CENTER
+            minHeight = dp(120)
+            setPadding(dp(12), dp(12), dp(12), dp(12))
+            setBackgroundResource(R.drawable.universe_background)
+            card.addView(
+                this,
+                LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                )
+            )
+        }
+        section(card, "ZUSTAND")
+        text(
+            card,
+            "Sprachzentrum: aus\n" +
+                "Lokaler SQLite-Speicher: ${if (overviewFailed) "Fehler" else "bereit"}\n" +
+                "Ausgang: nichts freigegeben\nKeine Cloud · keine Freigabe nach außen",
+            14f
+        )
+        section(card, "HEUTE")
+        text(
+            card,
+            overview?.let { "${it.entriesToday} neue Einträge · ${it.relationsToday} neue Beziehungen" }
+                ?: "Noch keine Daten gelesen.",
+            14f
+        )
+        section(card, "FREIGABE (wem du was zeigst)")
+        text(card, "privat: dieser Speicher\nArbeit: aus\nöffentlich: aus", 14f)
+    }
+
+    private fun waitTile(parent: LinearLayout, label: String, count: String, action: () -> Unit) {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(8), dp(8), dp(8), dp(8))
+            setBackgroundResource(R.drawable.tile_background)
+            isClickable = true
+            isFocusable = true
+            contentDescription = "$label: $count"
+            setOnClickListener { action() }
+        }
+        val params = LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        ).apply { topMargin = dp(4) }
+        parent.addView(row, params)
+        text(row, label, 14f, weight = 1f)
+        TextView(this).apply {
+            text = count
+            setTextColor(resolveColor(R.color.luna_muted))
+            textSize = 14f
+            row.addView(
+                this,
+                LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                )
+            )
+        }
+    }
+
+    private fun card(parent: LinearLayout, weight: Float?): LinearLayout {
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12), dp(12), dp(12), dp(12))
+            setBackgroundResource(R.drawable.card_background)
+        }
+        val params = if (weight == null) {
+            LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+        } else {
+            LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, weight)
+        }
+        params.setMargins(dp(4), dp(4), dp(4), dp(4))
+        parent.addView(card, params)
+        return card
+    }
+
+    private fun section(parent: LinearLayout, label: String) {
+        text(parent, label, 13f, resolveColor(R.color.luna_muted), true).apply {
+            setPadding(0, dp(12), 0, dp(4))
+        }
+    }
+
+    private fun text(
+        parent: ViewGroup,
+        value: String,
+        size: Float = 16f,
+        color: Int = resolveColor(R.color.luna_text),
+        bold: Boolean = false,
+        weight: Float? = null
+    ): TextView {
+        val view = TextView(this).apply {
+            text = value
+            textSize = size
+            setTextColor(color)
+            if (bold) setTypeface(typeface, Typeface.BOLD)
+        }
+        val params = if (weight == null) {
+            LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+        } else {
+            LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, weight)
+        }
+        parent.addView(view, params)
+        return view
+    }
+
+    private fun button(parent: LinearLayout, label: String, action: () -> Unit) {
+        val button = Button(this).apply {
+            text = label
+            isAllCaps = false
+            setOnClickListener { action() }
+        }
+        parent.addView(
+            button,
+            LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = dp(4) }
+        )
+    }
+
+    private fun space(parent: LinearLayout) {
+        val view = View(this)
+        parent.addView(view, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(8)))
+    }
+
+    private fun showNotConnected(feature: String) {
+        showInfo(
+            "Noch nicht verbunden",
+            "$feature ist in Stufe 2 noch nicht verbunden. Die Funktion wird nicht vorgetäuscht."
+        )
+    }
+
+    private fun showInfo(title: String, message: String) {
+        if (destroyed) return
+        AlertDialog.Builder(this)
+            .setTitle(title)
+            .setMessage(message)
+            .setPositiveButton("OK", null)
+            .show()
+    }
+
+    private fun restoreMessages(savedInstanceState: Bundle?) {
+        val saved = savedInstanceState?.getStringArrayList("messages")
+        if (saved.isNullOrEmpty()) {
+            messages += ChatMessage(false, "Hallo, ich bin Luna. Wie heißt du?")
+            return
+        }
+        saved.forEach { value ->
+            if (value.length >= 2) {
+                messages += ChatMessage(value[0] == '1', value.substring(2))
+            }
+        }
+    }
+
+    private fun <T : Any> async(block: () -> T, result: (T?) -> Unit) {
+        executor.execute {
+            val value = try {
+                block()
+            } catch (_: Exception) {
+                null
+            }
+            handler.post {
+                if (!destroyed) result(value)
+            }
+        }
+    }
+
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+
+    private fun resolveColor(id: Int): Int = getColor(id)
+}
+
+private data class ChatMessage(val fromUser: Boolean, val text: String)
