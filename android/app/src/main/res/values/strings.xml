@@ -7,4 +7,6 @@
     <string name="send">Senden</string>
     <string name="cancel">abbrechen</string>
     <string name="decision_waiting">ENTSCHEIDUNG\nOffene Freigabe – bitte im Chat mit ja oder nein antworten.</string>
+    <string name="grocode_no_run">Noch kein Lauf in dieser Ansicht.</string>
+    <string name="grocode_running">Läuft lokal …</string>
 </resources>

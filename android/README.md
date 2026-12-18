@@ -1,6 +1,6 @@
 # Luna Android
 
-Dieser Bereich enthält die reproduzierbare Build-Umgebung aus Stufe 0, die Bestandsinventur und synthetische Golden-Tests, den nativen SQLite-Kern aus Stufe 1 sowie die native Oberfläche aus Stufe 2. Die APK hat einen Launcher und eine lokale Bedienoberfläche, ist aber noch ein technischer Zwischenstand und kein fertiges Luna-Produkt.
+Dieser Bereich enthält die reproduzierbare Build-Umgebung aus Stufe 0, die Bestandsinventur und synthetische Golden-Tests, den nativen SQLite-Kern aus Stufe 1, die native Oberfläche aus Stufe 2 sowie den abgeglichenen GroCode-Teilumfang aus Stufe 3. Die APK hat einen Launcher und eine lokale Bedienoberfläche, ist aber noch ein technischer Zwischenstand und kein fertiges Luna-Produkt.
 
 ## Festgelegte Versionen
 
@@ -83,6 +83,14 @@ Stufe 1 enthält den nativen SQLite-Kern, den Android-Adapter, die Datenbankkopi
 ```
 
 Stufe 2 bildet die helle Drive-Vorlage „Originaloberfläche 1.29“ als native Android-Ansicht nach. Chat, ausdrückliche Freigaben, Knotenpunkte und Übersichtszähler sind mit dem SQLite-Kern verbunden. Nicht portierte Bereiche sind in der Oberfläche ausdrücklich gekennzeichnet. Quelle, Testergebnisse und Grenzen stehen in `stage2/README.md`.
+
+## Stage 3 prüfen
+
+```sh
+./gradlew :core:test :app:assembleDebug :app:lintDebug --rerun-tasks --no-daemon
+```
+
+Stufe 3 enthält den nativen GroCode-Teilumfang, den Abgleich gegen Band 3 und beide Python-Referenzen sowie einen lokalen, nur anhängenden Lauf-Nachweis. Der Dialog zeigt Ausgabe, Fehler und den letzten gespeicherten Lauf. Quellen, Referenzbericht, Grenzen und der noch offene Gerätenachweis stehen in `stage3/README.md`.
 
 ## Test-APK aus GitHub Actions
 

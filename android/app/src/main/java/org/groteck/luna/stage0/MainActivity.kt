@@ -16,6 +16,9 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import org.groteck.luna.core.GroCodeController
+import org.groteck.luna.core.GroCodeHistoryStore
+import org.groteck.luna.core.GroCodeRun
 import org.groteck.luna.core.LunaDialogController
 import org.groteck.luna.core.LunaOverview
 import org.groteck.luna.core.LunaStore
@@ -31,6 +34,7 @@ class MainActivity : Activity() {
     private lateinit var bottomNav: LinearLayout
     private lateinit var store: LunaStore
     private lateinit var controller: LunaDialogController
+    private lateinit var groCodeController: GroCodeController
 
     private val executor = Executors.newSingleThreadExecutor()
     private val handler = Handler(Looper.getMainLooper())
@@ -39,6 +43,7 @@ class MainActivity : Activity() {
     private var overview: LunaOverview? = null
     private var overviewFailed = false
     private var busy = false
+    private var groCodeRunning = false
     private var destroyed = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -51,8 +56,10 @@ class MainActivity : Activity() {
         messageInput = findViewById(R.id.message_input)
         sendButton = findViewById(R.id.send_button)
         bottomNav = findViewById(R.id.bottom_nav)
-        store = LunaStore(AndroidSqlDriver(applicationContext))
+        val driver = AndroidSqlDriver(applicationContext)
+        store = LunaStore(driver)
         controller = LunaDialogController(store)
+        groCodeController = GroCodeController(GroCodeHistoryStore(driver))
         restoreMessages(savedInstanceState)
         setupActions()
         renderContent()
@@ -105,7 +112,7 @@ class MainActivity : Activity() {
         bottomNav.removeAllViews()
         val entries = listOf(
             "Mehr:", "Lernen", "Texte", "Fotos", "Netz", "Regeln",
-            "Module", "Wörter", "Satzformen", "Einstellungen"
+            "Module", "GroCode", "Wörter", "Satzformen", "Einstellungen"
         )
         entries.forEach { label ->
             val button = Button(this).apply {
@@ -142,9 +149,10 @@ class MainActivity : Activity() {
             )
             "Module" -> showInfo(
                 "Module",
-                "Verbunden: lokaler Dialog und SQLite-Speicher.\n\n" +
-                    "Noch nicht portiert: GroCode, Kugel, Winzling, Lernen und Modulimport."
+                "Verbunden: lokaler Dialog, SQLite-Speicher und GroCode-Teilumfang.\n\n" +
+                    "Noch nicht portiert: Kugel, Winzling, Lernen und Modulimport."
             )
+            "GroCode" -> showGroCodeDialog()
             "Einstellungen" -> showInfo(
                 "Einstellungen",
                 "Lokaler Speicher: luna-android.db\nKeine Cloud.\nKeine App-Berechtigungen.\n" +
@@ -261,6 +269,7 @@ class MainActivity : Activity() {
     private fun buildLeftCard(parent: LinearLayout, weight: Float?) {
         val card = card(parent, weight)
         button(card, "+ Lernen aus Text / Foto") { showNotConnected("Lernen aus Text / Foto") }
+        button(card, "GroCode öffnen") { showGroCodeDialog() }
         section(card, "WARTET AUF DICH")
         waitTile(
             card,
@@ -340,6 +349,7 @@ class MainActivity : Activity() {
             card,
             "Sprachzentrum: aus\n" +
                 "Lokaler SQLite-Speicher: ${if (overviewFailed) "Fehler" else "bereit"}\n" +
+                "GroCode: lokaler Teilumfang\n" +
                 "Ausgang: nichts freigegeben\nKeine Cloud · keine Freigabe nach außen",
             14f
         )
@@ -456,10 +466,86 @@ class MainActivity : Activity() {
         parent.addView(view, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(8)))
     }
 
+    private fun showGroCodeDialog() {
+        if (groCodeRunning) return
+        val input = EditText(this).apply {
+            setText(GROCODE_EXAMPLE)
+            hint = "GroCode-Programm"
+            importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+            gravity = Gravity.TOP or Gravity.START
+            minLines = 8
+            maxLines = 12
+            setPadding(dp(12), dp(8), dp(12), dp(8))
+        }
+        val output = TextView(this).apply {
+            text = getString(R.string.grocode_no_run)
+            textSize = 14f
+            setTextColor(resolveColor(R.color.luna_text))
+            setPadding(dp(4), dp(8), dp(4), dp(4))
+        }
+        val view = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(8), dp(4), dp(8), dp(4))
+        }
+        text(
+            view,
+            "Lokaler Teilumfang: FUNKTION, WENN/SONST, SOLANGE, ⇒, Rechnen und DRUCKE. " +
+                "Programm und Lauf bleiben nur in diesem Speicher.",
+            12f,
+            resolveColor(R.color.luna_muted)
+        )
+        view.addView(
+            input,
+            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(220)).apply { topMargin = dp(8) }
+        )
+        view.addView(
+            output,
+            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+        )
+        val dialog = AlertDialog.Builder(this)
+            .setTitle("GroCode")
+            .setView(view)
+            .setNegativeButton("Schließen", null)
+            .setPositiveButton("Ausführen", null)
+            .create()
+        dialog.setOnShowListener {
+            val executeButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+            executeButton.setOnClickListener {
+                if (groCodeRunning) return@setOnClickListener
+                val program = input.text.toString()
+                if (program.isBlank()) {
+                    input.error = "Bitte schreib ein GroCode-Programm."
+                    return@setOnClickListener
+                }
+                input.error = null
+                groCodeRunning = true
+                executeButton.isEnabled = false
+                output.text = getString(R.string.grocode_running)
+                async({ groCodeController.execute(program) }) { run ->
+                    groCodeRunning = false
+                    executeButton.isEnabled = true
+                    output.text = run?.let { formatGroCodeRun(it) }
+                        ?: "Der lokale Vorgang ist fehlgeschlagen. Bitte versuche es erneut."
+                }
+            }
+        }
+        dialog.show()
+        async({
+            groCodeController.latest()?.let { formatGroCodeRun(it) } ?: getString(R.string.grocode_no_run)
+        }) { latestText ->
+            if (!groCodeRunning) output.text = latestText
+        }
+    }
+
+    private fun formatGroCodeRun(run: GroCodeRun): String {
+        val result = run.error ?: run.output.ifEmpty { "Programm beendet ohne Ausgabe." }
+        return "Lauf ${run.id} · ${run.status}\n$result\n\nLokal angehängt; alte Läufe bleiben erhalten."
+    }
+
     private fun showNotConnected(feature: String) {
         showInfo(
             "Noch nicht verbunden",
-            "$feature ist in Stufe 2 noch nicht verbunden. Die Funktion wird nicht vorgetäuscht."
+            "$feature ist in dieser Stufe noch nicht verbunden. Die Funktion wird nicht vorgetäuscht."
         )
     }
 
@@ -504,3 +590,6 @@ class MainActivity : Activity() {
 }
 
 private data class ChatMessage(val fromUser: Boolean, val text: String)
+
+private const val GROCODE_EXAMPLE = "FUNKTION verdopple(x):( x*2⇒y. GIB y. ).\n" +
+    "DRUCKE„Hallo von Luna! Ergebnis: “+verdopple(21).\n"

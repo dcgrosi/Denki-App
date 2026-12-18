@@ -66,3 +66,7 @@ Aktuelle Version: `0.1.0-stage2-layout1`, versionCode 3. Erneute Prüfung mit 48
 ## Nächster Schritt
 
 Die Layoutkorrektur 1 auf demselben Testhandy installieren und prüfen, ob „Senden“ vollständig sichtbar ist und neue Nachrichten bis zum Ende der Chat-Karte scrollen. Danach die Dialogfälle gegen den Android-Adapter wiederholen und erst anschließend weitere Originalbereiche anbinden.
+
+## Nachtrag Stufe 3
+
+Der zwischenzeitlich von Dennis bestätigte Handy-Nachweis der Layoutkorrektur und der später beauftragte GroCode-Teilumfang stehen nicht mehr aus. GroCode ist in `stage3/README.md` dokumentiert. Der Dialogfehler, Kugel, Winzling, Lernen und Modulimport bleiben offen.

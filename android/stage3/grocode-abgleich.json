@@ -1,0 +1,434 @@
+{
+  "quellen": {
+    "band3": {
+      "sha256": "63141593d913fb57331701628ba9af0e61448af2a8067ca3d216ff54f6de804f",
+      "schleife_im_original_gefunden": true
+    },
+    "handy": {
+      "sha256": "d23aed69f19936957460a04505d1742c60e2719b5bf5d173e38eca743dc5f540"
+    },
+    "original": {
+      "sha256": "56be8db8bc55d2b8e5b10ca8fdac46cddb0eee7e69d6d32e429b6dbc77b0138c"
+    },
+    "modulwahl": {
+      "sha256": "ec8a97d0aa054e7e25a8df205fc7abc265cdbce2ed6780c32bcd1b20cb7a213c"
+    }
+  },
+  "faelle": {
+    "erfolg": {
+      "handy": {
+        "code": 0,
+        "ausgabe": "Hallo von Luna! Ergebnis: 42\n",
+        "fehler": null
+      },
+      "original": {
+        "code": 0,
+        "ausgabe": "Hallo von Luna! Ergebnis: 42\n",
+        "fehler": null
+      },
+      "identisch": true
+    },
+    "band3_schleife": {
+      "handy": {
+        "code": 0,
+        "ausgabe": "Runde 1\nRunde 2\nRunde 3\n",
+        "fehler": null
+      },
+      "original": {
+        "code": 0,
+        "ausgabe": "Runde 1\nRunde 2\nRunde 3\n",
+        "fehler": null
+      },
+      "identisch": true
+    },
+    "division_durch_null": {
+      "handy": {
+        "code": 1,
+        "ausgabe": "",
+        "fehler": "GroFehler: Zeile 1: Teilen durch 0 geht nicht."
+      },
+      "original": {
+        "code": 1,
+        "ausgabe": "",
+        "fehler": "GroFehler: Zeile 1: Teilen durch 0 geht nicht."
+      },
+      "identisch": true
+    },
+    "unbekannte_funktion": {
+      "handy": {
+        "code": 1,
+        "ausgabe": "",
+        "fehler": "GroFehler: Zeile 1: „fehlt“ ist nicht angesagt. Erst einen Wert geben (Z3), nicht raten."
+      },
+      "original": {
+        "code": 1,
+        "ausgabe": "",
+        "fehler": "GroFehler: Zeile 1: „fehlt“ ist nicht angesagt. Erst einen Wert geben (Z3), nicht raten."
+      },
+      "identisch": true
+    },
+    "undeklariert": {
+      "handy": {
+        "code": 1,
+        "ausgabe": "",
+        "fehler": "GroFehler: Zeile 1: „fehlt“ ist nicht angesagt. Erst einen Wert geben (Z3), nicht raten."
+      },
+      "original": {
+        "code": 1,
+        "ausgabe": "",
+        "fehler": "GroFehler: Zeile 1: „fehlt“ ist nicht angesagt. Erst einen Wert geben (Z3), nicht raten."
+      },
+      "identisch": true
+    }
+  },
+  "modulwahl": {
+    "kombinationen": 32,
+    "original_und_handy_identisch_ohne_kommentar": true,
+    "handy_mit_kommentar_identisch": true,
+    "original_mit_kommentar": {
+      "code": 1,
+      "ausgabe": "",
+      "fehler": "GroFehler: Zeile 1: Das Zeichen „#“ hat in v2 noch keine Bedeutung."
+    },
+    "ergebnisse": [
+      {
+        "werte": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "ausgabe": "STOPP:WURZEL\n"
+      },
+      {
+        "werte": [
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "ausgabe": "STOPP:WURZEL\n"
+      },
+      {
+        "werte": [
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        "ausgabe": "STOPP:WURZEL\n"
+      },
+      {
+        "werte": [
+          false,
+          false,
+          false,
+          true,
+          true
+        ],
+        "ausgabe": "STOPP:WURZEL\n"
+      },
+      {
+        "werte": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        "ausgabe": "STOPP:WURZEL\n"
+      },
+      {
+        "werte": [
+          false,
+          false,
+          true,
+          false,
+          true
+        ],
+        "ausgabe": "STOPP:WURZEL\n"
+      },
+      {
+        "werte": [
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        "ausgabe": "STOPP:WURZEL\n"
+      },
+      {
+        "werte": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "ausgabe": "STOPP:WURZEL\n"
+      },
+      {
+        "werte": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "ausgabe": "STOPP:WURZEL\n"
+      },
+      {
+        "werte": [
+          false,
+          true,
+          false,
+          false,
+          true
+        ],
+        "ausgabe": "STOPP:WURZEL\n"
+      },
+      {
+        "werte": [
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "ausgabe": "STOPP:WURZEL\n"
+      },
+      {
+        "werte": [
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        "ausgabe": "STOPP:WURZEL\n"
+      },
+      {
+        "werte": [
+          false,
+          true,
+          true,
+          false,
+          false
+        ],
+        "ausgabe": "STOPP:WURZEL\n"
+      },
+      {
+        "werte": [
+          false,
+          true,
+          true,
+          false,
+          true
+        ],
+        "ausgabe": "STOPP:WURZEL\n"
+      },
+      {
+        "werte": [
+          false,
+          true,
+          true,
+          true,
+          false
+        ],
+        "ausgabe": "STOPP:WURZEL\n"
+      },
+      {
+        "werte": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ausgabe": "STOPP:WURZEL\n"
+      },
+      {
+        "werte": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "ausgabe": "SCHLAFEN\n"
+      },
+      {
+        "werte": [
+          true,
+          false,
+          false,
+          false,
+          true
+        ],
+        "ausgabe": "SCHLAFEN\n"
+      },
+      {
+        "werte": [
+          true,
+          false,
+          false,
+          true,
+          false
+        ],
+        "ausgabe": "SCHLAFEN\n"
+      },
+      {
+        "werte": [
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "ausgabe": "SCHLAFEN\n"
+      },
+      {
+        "werte": [
+          true,
+          false,
+          true,
+          false,
+          false
+        ],
+        "ausgabe": "SCHLAFEN\n"
+      },
+      {
+        "werte": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "ausgabe": "SCHLAFEN\n"
+      },
+      {
+        "werte": [
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "ausgabe": "SCHLAFEN\n"
+      },
+      {
+        "werte": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "ausgabe": "SCHLAFEN\n"
+      },
+      {
+        "werte": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "ausgabe": "LUECKE\n"
+      },
+      {
+        "werte": [
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "ausgabe": "LUECKE\n"
+      },
+      {
+        "werte": [
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "ausgabe": "LUECKE\n"
+      },
+      {
+        "werte": [
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "ausgabe": "LUECKE\n"
+      },
+      {
+        "werte": [
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "ausgabe": "VORLEGEN\n"
+      },
+      {
+        "werte": [
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "ausgabe": "VORLEGEN\n"
+      },
+      {
+        "werte": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "ausgabe": "RUHE\n"
+      },
+      {
+        "werte": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ausgabe": "WEITER\n"
+      }
+    ]
+  },
+  "vollbeispiel": {
+    "handy_mit_siegel": {
+      "code": 0,
+      "ausgabe": "nimm Regenjacke\nantworte selbst\nBrutto: 119 €\nRunde 1\nRunde 2\nRunde 3\nSchirm\n5! = 120\n╔════════════════════════════════════════════╗\n║  GroCode — Programmieren auf Deutsch       ║\n║  Erfunden von Dennis C. Großer (GroTeck)   ║\n║  Ausgearbeitet mit Kimi und Claude         ║\n║  Sprache der Dichter und Denker.           ║\n╚════════════════════════════════════════════╝\n",
+      "fehler": null
+    },
+    "original_mit_siegel": {
+      "code": 1,
+      "ausgabe": "",
+      "fehler": "GroFehler: Zeile 14: „GROTECK“ ist nicht angesagt. Erst einen Wert geben (Z3), nicht raten."
+    },
+    "ohne_siegel_identisch": true
+  },
+  "persistenter_pruefadapter": {
+    "neustart_gelesen": true,
+    "eintraege": 2,
+    "alte_fassung_unveraendert": true
+  }
+}

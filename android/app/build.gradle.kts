@@ -12,8 +12,8 @@ android {
         applicationId = "org.groteck.luna.stage0"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "0.1.0-stage2-layout1"
+        versionCode = 4
+        versionName = "0.1.0-stage3-grocode1"
     }
 
     compileOptions {
