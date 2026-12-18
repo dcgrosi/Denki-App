@@ -83,3 +83,9 @@ Stufe 1 enthält den nativen SQLite-Kern, den Android-Adapter, die Datenbankkopi
 ```
 
 Stufe 2 bildet die helle Drive-Vorlage „Originaloberfläche 1.29“ als native Android-Ansicht nach. Chat, ausdrückliche Freigaben, Knotenpunkte und Übersichtszähler sind mit dem SQLite-Kern verbunden. Nicht portierte Bereiche sind in der Oberfläche ausdrücklich gekennzeichnet. Quelle, Testergebnisse und Grenzen stehen in `stage2/README.md`.
+
+## Test-APK aus GitHub Actions
+
+Der Workflow `.github/workflows/android-apk.yml` läuft bei Pushes auf `vibe/**`, bei Pull Requests nach `main` und manuell über **Run workflow**. Er verwendet das hash-geprüfte Setup aus `tools/setup-build.sh`, führt die Kern-Tests, Android Lint und den Debug-APK-Bau aus und prüft die APK-Signatur.
+
+Nach einem erfolgreichen Lauf liegt die Test-APK unter **Actions → Luna Test-APK → letzter Lauf → Artifacts → `luna-test-apk`** zum Download bereit. GitHub bewahrt das Artifact 14 Tage auf. Es ist eine signierte Debug-APK für Tests, kein Play-Store-Release und kein Ersatz für einen Test auf einem Android-Gerät.
