@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 20
     env:
       LUNA_ACCEPT_ANDROID_LICENSES: "yes"
-      LUNA_BUILD_HOME: ${{ runner.temp }}/luna-build
+      LUNA_BUILD_HOME: /tmp/luna-build
     steps:
       - name: Repository auschecken
         uses: actions/checkout@v4
@@ -34,7 +34,7 @@ jobs:
         run: |
           export JAVA_HOME="$LUNA_BUILD_HOME/jdk"
           export ANDROID_HOME="$LUNA_BUILD_HOME/sdk"
-          export GRADLE_USER_HOME="${{ runner.temp }}/gradle-home"
+          export GRADLE_USER_HOME="/tmp/luna-gradle-home"
           export PATH="$JAVA_HOME/bin:$LUNA_BUILD_HOME/gradle-8.9/bin:$PATH"
           gradle :core:test :app:assembleDebug :app:lintDebug --no-daemon
 
