@@ -1,0 +1,19 @@
+{
+  "adam_sha256": "6c9e4f0b116e4186847f58f43881cd2d79d3085ea3dd069aedb591c4d9a07c9d",
+  "alphabet": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~äöüÄÖÜß",
+  "konfiguration": {
+    "D_INNEN": 32,
+    "FFN_BREITE": 64,
+    "KOEPFE": 2,
+    "LERNRATE": 0.002,
+    "SEED": 1,
+    "T_FENSTER": 16
+  },
+  "parameter_sha256": "963e7c0786f1c6c6c3db738bac034227c711dd663077761b3a551c987d76fb71",
+  "parameter_zahl": 11040,
+  "rundung_fuer_digest": 12,
+  "schritte": 1,
+  "text": "Luna lernt lokal.",
+  "verlust_nachher": 4.602717490874068,
+  "verlust_vorher": 4.619628607759711
+}

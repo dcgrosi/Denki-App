@@ -1,0 +1,58 @@
+name: Luna Test-APK
+
+on:
+  push:
+    branches:
+      - "vibe/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LUNA_ACCEPT_ANDROID_LICENSES: "yes"
+      LUNA_BUILD_HOME: /tmp/luna-build
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Gepinnte Build-Umgebung einrichten
+        working-directory: android
+        run: bash tools/setup-build.sh
+
+      - name: Tests, Lint und APK bauen
+        working-directory: android
+        run: |
+          export JAVA_HOME="$LUNA_BUILD_HOME/jdk"
+          export ANDROID_HOME="$LUNA_BUILD_HOME/sdk"
+          export GRADLE_USER_HOME="/tmp/luna-gradle-home"
+          export PATH="$JAVA_HOME/bin:$LUNA_BUILD_HOME/gradle-8.9/bin:$PATH"
+          gradle :core:test :app:assembleDebug :app:lintDebug --no-daemon
+
+      - name: APK prüfen
+        working-directory: android
+        run: |
+          export ANDROID_HOME="$LUNA_BUILD_HOME/sdk"
+          apk="app/build/outputs/apk/debug/app-debug.apk"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$apk"
+          sha256sum "$apk"
+
+      - name: Test-APK hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: luna-test-apk
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/apk/debug/output-metadata.json
+          if-no-files-found: error
+          retention-days: 14

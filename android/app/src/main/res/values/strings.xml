@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Luna</string>
+    <string name="stage_banner">LUNA 0.1 · LOKAL AUF DIESEM GERÄT · Speichern nur nach deiner Freigabe</string>
+    <string name="message_hint">Nachricht an Luna</string>
+    <string name="dictate">Diktieren</string>
+    <string name="photo">Foto</string>
+    <string name="send">Senden</string>
+    <string name="cancel">abbrechen</string>
+    <string name="decision_waiting">ENTSCHEIDUNG\nOffene Freigabe – bitte im Chat mit ja oder nein antworten.</string>
+    <string name="grocode_no_run">Noch kein Lauf in dieser Ansicht.</string>
+    <string name="grocode_running">Läuft lokal …</string>
+</resources>
