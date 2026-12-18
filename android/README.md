@@ -1,0 +1,68 @@
+# Luna Android – Stufe 0
+
+Dieser Bereich enthält derzeit nur die reproduzierbare Build-Umgebung, die Bestandsinventur und synthetische Golden-Tests. Die minimale APK hat noch keine Luna-Funktionen und keinen Startbildschirm. Sie dient ausschließlich als Build-Nachweis für Stufe 0.
+
+## Festgelegte Versionen
+
+- Linux x86_64
+- Temurin JDK 17.0.21.1+2
+- Gradle 8.9
+- Android Gradle Plugin 8.7.3
+- Android Command-line Tools 11076708
+- compileSdk 35 und Build-Tools 35.0.0
+- platform-tools 37.0.4
+- minSdk 26, targetSdk 35
+- Python 3 für die Golden-Tests
+
+Alle Downloads im Setup-Skript sind mit SHA-256 festgeschrieben. Build-Verzeichnisse, `local.properties` und lokale Zugangsdaten werden nicht versioniert.
+
+## Build-Umgebung einrichten
+
+Voraussetzungen: `curl`, `unzip`, `tar`, `sha256sum` und Bash.
+
+Die Android-SDK-Lizenzbedingungen unter <https://developer.android.com/studio/terms> zuerst lesen. Das Setup bricht ohne ausdrückliche Lizenzbestätigung ab.
+
+```sh
+cd android
+LUNA_ACCEPT_ANDROID_LICENSES=yes tools/setup-build.sh
+export JAVA_HOME="$PWD/.build/jdk"
+export ANDROID_HOME="$PWD/.build/sdk"
+export PATH="$JAVA_HOME/bin:$PATH"
+./gradlew :app:assembleDebug
+```
+
+Das Setup legt JDK, Gradle und SDK unter `android/.build/` ab. Alternativ kann `LUNA_BUILD_HOME` auf ein anderes lokales Verzeichnis zeigen. Proxy-Zugangsdaten gehören niemals in `gradle.properties` oder andere versionierte Dateien.
+
+## Golden-Tests erzeugen
+
+Die Quelle ist das unveränderte entpackte v3-Paket. Die beiden ZIP-Dateien werden nur für die Inventur benötigt.
+
+```sh
+python3 tools/generate_golden.py \
+  --quelle /pfad/zu/luna-v3 \
+  --paket /pfad/zu/luna-v3.zip \
+  --original /pfad/zu/luna-app-01.zip \
+  --ausgabe stage0
+```
+
+Die erzeugten Dateien enthalten ausschließlich synthetische Testdaten. Personenbezogene Hilfe- und Beispieldaten aus der Python-Quelle werden nicht übernommen.
+
+## Stage 0 prüfen
+
+Ohne Python-Quelle nur Dateistruktur und JSON prüfen:
+
+```sh
+python3 tools/verify_stage0.py --stage0 stage0
+```
+
+Mit erneuter Erzeugung und Vergleich gegen die Python-Quelle:
+
+```sh
+python3 tools/verify_stage0.py \
+  --stage0 stage0 \
+  --quelle /pfad/zu/luna-v3 \
+  --paket /pfad/zu/luna-v3.zip \
+  --original /pfad/zu/luna-app-01.zip
+```
+
+Weitere Grenzen und Befunde stehen in `stage0/README.md`.

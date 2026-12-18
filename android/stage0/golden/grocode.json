@@ -1,0 +1,30 @@
+[
+  {
+    "ausgabe": "Hallo von Luna! Ergebnis: 42\n",
+    "code": 0,
+    "fehler": null,
+    "name": "erfolg",
+    "programm": "FUNKTION verdopple(x):( x*2⇒y. GIB y. ).\nDRUCKE„Hallo von Luna! Ergebnis: “+verdopple(21).\n"
+  },
+  {
+    "ausgabe": "",
+    "code": 1,
+    "fehler": "GroFehler: Zeile 1: Teilen durch 0 geht nicht.",
+    "name": "division_durch_null",
+    "programm": "DRUCKE(1/0).\n"
+  },
+  {
+    "ausgabe": "",
+    "code": 1,
+    "fehler": "GroFehler: Zeile 1: „fehlt“ ist nicht angesagt. Erst einen Wert geben (Z3), nicht raten.",
+    "name": "unbekannte_funktion",
+    "programm": "DRUCKE(fehlt(1)).\n"
+  },
+  {
+    "ausgabe": "",
+    "code": 1,
+    "fehler": "GroFehler: Zeile 1: „fehlt“ ist nicht angesagt. Erst einen Wert geben (Z3), nicht raten.",
+    "name": "undeklariert",
+    "programm": "DRUCKE(fehlt).\n"
+  }
+]

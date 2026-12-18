@@ -1,0 +1,125 @@
+[
+  {
+    "begruessung": "Hallo, ich bin Luna. Wie heißt du?",
+    "name": "begruessung",
+    "offen_nach_begruessung": true,
+    "schritte": []
+  },
+  {
+    "name": "name",
+    "schritte": [
+      {
+        "ausgabe": "Du heißt Ada.\nSoll ich das speichern? (ja/nein)",
+        "eingabe": "Ich bin Ada.",
+        "offen": true,
+        "zaehle": {
+          "auftraege": 0,
+          "beziehungen": 0,
+          "bezugspunkte": 1,
+          "heute": 0,
+          "vermutungen": 0
+        }
+      },
+      {
+        "ausgabe": "Gespeichert.",
+        "eingabe": "ja",
+        "offen": false,
+        "zaehle": {
+          "auftraege": 0,
+          "beziehungen": 0,
+          "bezugspunkte": 1,
+          "heute": 0,
+          "vermutungen": 0
+        }
+      },
+      {
+        "ausgabe": "Du heißt Ada.",
+        "eingabe": "Wer bin ich?",
+        "offen": false,
+        "zaehle": {
+          "auftraege": 0,
+          "beziehungen": 0,
+          "bezugspunkte": 1,
+          "heute": 0,
+          "vermutungen": 0
+        }
+      }
+    ]
+  },
+  {
+    "name": "person",
+    "schritte": [
+      {
+        "ausgabe": "Ada ist eine Person\nNeu im Speicher: Ada, Person.\nSoll ich das speichern? (ja/nein)",
+        "eingabe": "Ada ist eine Person.",
+        "offen": true,
+        "zaehle": {
+          "auftraege": 0,
+          "beziehungen": 0,
+          "bezugspunkte": 1,
+          "heute": 0,
+          "vermutungen": 0
+        }
+      },
+      {
+        "ausgabe": "Gespeichert.\nBereich für Ada? privat · Arbeit · öffentlich (auch mehrere, z. B. privat öffentlich) · überspringen",
+        "eingabe": "ja",
+        "offen": true,
+        "zaehle": {
+          "auftraege": 0,
+          "beziehungen": 1,
+          "bezugspunkte": 3,
+          "heute": 1,
+          "vermutungen": 0
+        }
+      },
+      {
+        "ausgabe": "(Ohne Bereich gespeichert.)\nÜber Ada weiß ich:\n  - Ada ist eine Person",
+        "eingabe": "Was weißt du über Ada?",
+        "offen": false,
+        "zaehle": {
+          "auftraege": 0,
+          "beziehungen": 1,
+          "bezugspunkte": 3,
+          "heute": 1,
+          "vermutungen": 0
+        }
+      }
+    ]
+  },
+  {
+    "name": "unbekannt",
+    "schritte": [
+      {
+        "ausgabe": "„Luna“ steht nicht im Speicher.",
+        "eingabe": "Was ist Luna?",
+        "offen": false,
+        "zaehle": {
+          "auftraege": 0,
+          "beziehungen": 0,
+          "bezugspunkte": 1,
+          "heute": 0,
+          "vermutungen": 0
+        }
+      }
+    ]
+  },
+  {
+    "erwartete_luecke": true,
+    "name": "zahnrad_luecke",
+    "schritte": [
+      {
+        "ausgabe": "Das habe ich nicht erkannt. Ich rate nicht.\n('hilfe' zeigt, welche Sätze ich verstehe)",
+        "eingabe": "Zahnrad A treibt Zahnrad B an.",
+        "offen": false,
+        "zaehle": {
+          "auftraege": 0,
+          "beziehungen": 0,
+          "bezugspunkte": 1,
+          "heute": 0,
+          "vermutungen": 0
+        }
+      }
+    ]
+  }
+]

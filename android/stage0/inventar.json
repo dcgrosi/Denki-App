@@ -1,0 +1,339 @@
+{
+  "pakete": [
+    {
+      "bytes": 290031,
+      "dateien": [
+        {
+          "bytes": 5780,
+          "pfad": "BAU-BERICHT-2026-12-18.md",
+          "sha256": "382a5b271729813c31437b09a61d72e6a4d06318e95670b347effeb8edc5070a"
+        },
+        {
+          "bytes": 322,
+          "pfad": "GroDenKiModulwahl08.gro",
+          "sha256": "ec8a97d0aa054e7e25a8df205fc7abc265cdbce2ed6780c32bcd1b20cb7a213c"
+        },
+        {
+          "bytes": 831,
+          "pfad": "START.txt",
+          "sha256": "aa06afd4655155f500c4d72391d907dcb537350014da4824a3d7caba4f5df82c"
+        },
+        {
+          "bytes": 101,
+          "pfad": "eingang/Gerätekompass.json",
+          "sha256": "784b2d53e22412a67818ffe603ec33df8d7edc91f251841817949fbc6c5e1b67"
+        },
+        {
+          "bytes": 1352,
+          "pfad": "geraet.py",
+          "sha256": "53e7a857894ec9474813f42b8609aac8bf9c20fc9fbeff3f73ecc7958902fed0"
+        },
+        {
+          "bytes": 27100,
+          "pfad": "grocode-interpreter-2026-12-09.py",
+          "sha256": "d23aed69f19936957460a04505d1742c60e2719b5bf5d173e38eca743dc5f540"
+        },
+        {
+          "bytes": 873,
+          "pfad": "handy.py",
+          "sha256": "05e22beb6f2769c5bf8c1a66e7d9279c11f316207688c99fe356b87bfbed851b"
+        },
+        {
+          "bytes": 3338,
+          "pfad": "index.html",
+          "sha256": "8cf9911ddd3d5672d1fc6c186738216395a160e5c1d1581139ca927fda8a2c97"
+        },
+        {
+          "bytes": 322,
+          "pfad": "kugel/GroDenKiModulwahl08.gro",
+          "sha256": "ec8a97d0aa054e7e25a8df205fc7abc265cdbce2ed6780c32bcd1b20cb7a213c"
+        },
+        {
+          "bytes": 448,
+          "pfad": "kugel/GroDenKiSuchwahl07.gro",
+          "sha256": "5ab7f9ab75304694c2274007e4fd860fe94ff93401f158411211db09f82f5799"
+        },
+        {
+          "bytes": 99036,
+          "pfad": "kugel/GroWurzelauskunft-Spiegelwesen-2026-12-18.html",
+          "sha256": "bc597586d9cd237d5cc268a390fe00297935dc8d0a350f75898417cf15c79b87"
+        },
+        {
+          "bytes": 769,
+          "pfad": "kugel/Kugelweg.gro",
+          "sha256": "5ccc1052ede2e75e51d94f8ed4a705cf078c3c36a4693aeba468c8c71db0596c"
+        },
+        {
+          "bytes": 63,
+          "pfad": "kugel/Pruefung.txt",
+          "sha256": "1a3857fdd699a999c6200746f043b8ac53afe2c168e37d0803cf7890b6bbf193"
+        },
+        {
+          "bytes": 572,
+          "pfad": "kugel/README.txt",
+          "sha256": "476cc35c521bc8ae43a260581c113636b8476cd323ccab3c8606fbab3da823af"
+        },
+        {
+          "bytes": 27100,
+          "pfad": "kugel/grocode-interpreter-2026-12-09.py",
+          "sha256": "d23aed69f19936957460a04505d1742c60e2719b5bf5d173e38eca743dc5f540"
+        },
+        {
+          "bytes": 1862,
+          "pfad": "kugel/probe.py",
+          "sha256": "7e05d15fb328d3cd27f89012be0a9ae5b5ef0900dc3b24f4011f29c2cd62cee4"
+        },
+        {
+          "bytes": 27,
+          "pfad": "luna-einstellungen.json",
+          "sha256": "efce4bfc895ac4a405b2e86062e0fa72bfc34030c35d8d32f7d01970ed418df6"
+        },
+        {
+          "bytes": 858803,
+          "pfad": "luna.py",
+          "sha256": "a8e77df0afb63789ae44d97f2170e5a8cca9c174a29f8e4b8ca435bfbfabaf2d"
+        },
+        {
+          "bytes": 3322,
+          "pfad": "mobil.py",
+          "sha256": "0959df6ecf2c07b372757632e666d3982d0654bdc8c3a41ceffcec44cb5f0415"
+        },
+        {
+          "bytes": 93,
+          "pfad": "module/M1.Dialog.json",
+          "sha256": "74a3685a8b27c9ffb08e9cc66d071642f3ebda2cd54a3d72cfa25d51b5f54f06"
+        },
+        {
+          "bytes": 94,
+          "pfad": "module/M1.GroCode.json",
+          "sha256": "213dacaa6889936c7a567a276e16d6bcd6e6445203727cee466a7e3ec5de4fed"
+        },
+        {
+          "bytes": 97,
+          "pfad": "module/M1.Kugel.json",
+          "sha256": "e5383866ba03e5907e62ad358dbbf0caf01bf3273ebf1304789da1ded8ecd3eb"
+        },
+        {
+          "bytes": 93,
+          "pfad": "module/M1.Lernen.json",
+          "sha256": "a6882888d0ec0211a89b671f72250c58d1cfa52bc99d1b916645507c9d83384c"
+        },
+        {
+          "bytes": 103,
+          "pfad": "module/M1.Wissen.json",
+          "sha256": "df67a4a671be1155a87dc859cc20259a6c6072e64d535b098933be05d2c42546"
+        },
+        {
+          "bytes": 93,
+          "pfad": "module/M1.Zustand.json",
+          "sha256": "ba5621423245dce39f535332d5516cd87427002ebf4527394c88c4f317ac5257"
+        },
+        {
+          "bytes": 1906,
+          "pfad": "rahmen.py",
+          "sha256": "36cf95c36069ff21632e6937d3cc30730dbe17e23a5a8662cc33bcace2b8f1d7"
+        },
+        {
+          "bytes": 2906,
+          "pfad": "start.py",
+          "sha256": "202970345a93946231f844b08f9a12c5dc6dfaabd5a99137df05809452380f79"
+        },
+        {
+          "bytes": 47,
+          "pfad": "start.sh",
+          "sha256": "99dc07ee86234bc4948fccf18705052af99b7f424d3a2cec96d571af045f2c33"
+        },
+        {
+          "bytes": 24456,
+          "pfad": "winzling.py",
+          "sha256": "054ec318cddddc7f9187930109c59da68586a3f74d5aba48ec8ceefe6bd6984c"
+        }
+      ],
+      "name": "Luna-Handy-App-Zusammengebaut-2026-12-18-v3.zip",
+      "sha256": "05385c6c576dbb97d474fc4392b7d6961719d2dd6df6287ab00d79f3c4001edb"
+    },
+    {
+      "bytes": 288125,
+      "dateien": [
+        {
+          "bytes": 322,
+          "pfad": "GroDenKiModulwahl08.gro",
+          "sha256": "ec8a97d0aa054e7e25a8df205fc7abc265cdbce2ed6780c32bcd1b20cb7a213c"
+        },
+        {
+          "bytes": 698,
+          "pfad": "START.txt",
+          "sha256": "b94f9563ef409d4d03a230f5f86a99c0914494e215711fa979a0613d75666389"
+        },
+        {
+          "bytes": 101,
+          "pfad": "eingang/Ger├ñtekompass.json",
+          "sha256": "784b2d53e22412a67818ffe603ec33df8d7edc91f251841817949fbc6c5e1b67"
+        },
+        {
+          "bytes": 1352,
+          "pfad": "geraet.py",
+          "sha256": "53e7a857894ec9474813f42b8609aac8bf9c20fc9fbeff3f73ecc7958902fed0"
+        },
+        {
+          "bytes": 27100,
+          "pfad": "grocode-interpreter-2026-12-09.py",
+          "sha256": "d23aed69f19936957460a04505d1742c60e2719b5bf5d173e38eca743dc5f540"
+        },
+        {
+          "bytes": 873,
+          "pfad": "handy.py",
+          "sha256": "05e22beb6f2769c5bf8c1a66e7d9279c11f316207688c99fe356b87bfbed851b"
+        },
+        {
+          "bytes": 2969,
+          "pfad": "index.html",
+          "sha256": "3e30863fae6de5edd05eb5c49f2d4feac11739e6ed70036033861f028860e033"
+        },
+        {
+          "bytes": 322,
+          "pfad": "kugel/GroDenKiModulwahl08.gro",
+          "sha256": "ec8a97d0aa054e7e25a8df205fc7abc265cdbce2ed6780c32bcd1b20cb7a213c"
+        },
+        {
+          "bytes": 448,
+          "pfad": "kugel/GroDenKiSuchwahl07.gro",
+          "sha256": "5ab7f9ab75304694c2274007e4fd860fe94ff93401f158411211db09f82f5799"
+        },
+        {
+          "bytes": 99117,
+          "pfad": "kugel/GroWurzelauskunft-Spiegelwesen-2026-12-18.html",
+          "sha256": "bd6be930e13139523d784229cdafd97721133474611a032dbd3b4a8dd78febf8"
+        },
+        {
+          "bytes": 769,
+          "pfad": "kugel/Kugelweg.gro",
+          "sha256": "5ccc1052ede2e75e51d94f8ed4a705cf078c3c36a4693aeba468c8c71db0596c"
+        },
+        {
+          "bytes": 63,
+          "pfad": "kugel/Pruefung.txt",
+          "sha256": "1a3857fdd699a999c6200746f043b8ac53afe2c168e37d0803cf7890b6bbf193"
+        },
+        {
+          "bytes": 572,
+          "pfad": "kugel/README.txt",
+          "sha256": "476cc35c521bc8ae43a260581c113636b8476cd323ccab3c8606fbab3da823af"
+        },
+        {
+          "bytes": 27100,
+          "pfad": "kugel/grocode-interpreter-2026-12-09.py",
+          "sha256": "d23aed69f19936957460a04505d1742c60e2719b5bf5d173e38eca743dc5f540"
+        },
+        {
+          "bytes": 1862,
+          "pfad": "kugel/probe.py",
+          "sha256": "7e05d15fb328d3cd27f89012be0a9ae5b5ef0900dc3b24f4011f29c2cd62cee4"
+        },
+        {
+          "bytes": 247,
+          "pfad": "luna-einstellungen.json",
+          "sha256": "7e6bff5e94d9c3d3b452bfec8aa7e1148796c968b1984b37b20d739c0ac70979"
+        },
+        {
+          "bytes": 858803,
+          "pfad": "luna.py",
+          "sha256": "a8e77df0afb63789ae44d97f2170e5a8cca9c174a29f8e4b8ca435bfbfabaf2d"
+        },
+        {
+          "bytes": 3322,
+          "pfad": "mobil.py",
+          "sha256": "0959df6ecf2c07b372757632e666d3982d0654bdc8c3a41ceffcec44cb5f0415"
+        },
+        {
+          "bytes": 93,
+          "pfad": "module/M1.Dialog.json",
+          "sha256": "74a3685a8b27c9ffb08e9cc66d071642f3ebda2cd54a3d72cfa25d51b5f54f06"
+        },
+        {
+          "bytes": 97,
+          "pfad": "module/M1.Kugel.json",
+          "sha256": "e5383866ba03e5907e62ad358dbbf0caf01bf3273ebf1304789da1ded8ecd3eb"
+        },
+        {
+          "bytes": 93,
+          "pfad": "module/M1.Lernen.json",
+          "sha256": "a6882888d0ec0211a89b671f72250c58d1cfa52bc99d1b916645507c9d83384c"
+        },
+        {
+          "bytes": 103,
+          "pfad": "module/M1.Wissen.json",
+          "sha256": "df67a4a671be1155a87dc859cc20259a6c6072e64d535b098933be05d2c42546"
+        },
+        {
+          "bytes": 93,
+          "pfad": "module/M1.Zustand.json",
+          "sha256": "ba5621423245dce39f535332d5516cd87427002ebf4527394c88c4f317ac5257"
+        },
+        {
+          "bytes": 1896,
+          "pfad": "rahmen.py",
+          "sha256": "e5abb6d65d840af763650fe9e2cf003b1662cb2a7db68e8593de1c39a8708aab"
+        },
+        {
+          "bytes": 2439,
+          "pfad": "start.py",
+          "sha256": "511e3ce7689efe827ae42db42217f7585d7c769023a536f5fe0ff6959f742cf2"
+        },
+        {
+          "bytes": 47,
+          "pfad": "start.sh",
+          "sha256": "99dc07ee86234bc4948fccf18705052af99b7f424d3a2cec96d571af045f2c33"
+        },
+        {
+          "bytes": 24456,
+          "pfad": "winzling.py",
+          "sha256": "054ec318cddddc7f9187930109c59da68586a3f74d5aba48ec8ceefe6bd6984c"
+        }
+      ],
+      "name": "Luna-App-01.zip",
+      "sha256": "2d894c14a1de64e9077c895673f551dee3e1037a762cb0d34048337bf1961584"
+    }
+  ],
+  "vergleich": {
+    "geraetekompass_inhalt_identisch": true,
+    "identisch": [
+      "GroDenKiModulwahl08.gro",
+      "geraet.py",
+      "grocode-interpreter-2026-12-09.py",
+      "handy.py",
+      "kugel/GroDenKiModulwahl08.gro",
+      "kugel/GroDenKiSuchwahl07.gro",
+      "kugel/Kugelweg.gro",
+      "kugel/Pruefung.txt",
+      "kugel/README.txt",
+      "kugel/grocode-interpreter-2026-12-09.py",
+      "kugel/probe.py",
+      "luna.py",
+      "mobil.py",
+      "module/M1.Dialog.json",
+      "module/M1.Kugel.json",
+      "module/M1.Lernen.json",
+      "module/M1.Wissen.json",
+      "module/M1.Zustand.json",
+      "start.sh",
+      "winzling.py"
+    ],
+    "nur_original": [
+      "eingang/Ger├ñtekompass.json"
+    ],
+    "nur_v3": [
+      "BAU-BERICHT-2026-12-18.md",
+      "eingang/Gerätekompass.json",
+      "module/M1.GroCode.json"
+    ],
+    "veraendert": [
+      "START.txt",
+      "index.html",
+      "kugel/GroWurzelauskunft-Spiegelwesen-2026-12-18.html",
+      "luna-einstellungen.json",
+      "rahmen.py",
+      "start.py"
+    ]
+  }
+}

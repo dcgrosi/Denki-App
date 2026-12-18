@@ -1,0 +1,6 @@
+.build/
+.gradle/
+local.properties
+build/
+app/build/
+tools/build-env.sh
