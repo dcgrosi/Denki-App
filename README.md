@@ -67,3 +67,7 @@ Denki enthält freie Bauteile (Python, Tcl/Tk, SQLite, llama.cpp, LLVM OpenMP). 
 im Installationsordner in `LIZENZEN.txt`.
 
 Kostenlos und ohne Gewähr. Nutzung auf eigene Verantwortung.
+
+## Android-App (LUNA stage0–3)
+
+Im Ordner [`android/`](android/) liegt das native Android-Projekt (Kotlin, Gradle): GroCode-Interpreter, Luna-Dialog, Winzling, Golden Tests. Bau über `.github/workflows/android-apk.yml` oder lokal mit `android/tools/setup-build.sh`. Siehe [android/README.md](android/README.md).
