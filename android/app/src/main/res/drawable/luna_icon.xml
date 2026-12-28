@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="@color/luna_orange"
+        android:pathData="M24,2 C13,2 4,11 4,22 C4,33 13,42 24,42 C35,42 44,33 44,22 C44,11 35,2 24,2 Z" />
+    <path
+        android:fillColor="@color/luna_card"
+        android:pathData="M17,12 L23,12 L23,32 L34,32 L34,38 L17,38 Z" />
+</vector>

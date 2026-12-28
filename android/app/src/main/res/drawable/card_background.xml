@@ -1,0 +1,5 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/luna_card" />
+    <stroke android:width="1dp" android:color="@color/luna_border" />
+    <corners android:radius="8dp" />
+</shape>
