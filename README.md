@@ -1,39 +1,32 @@
-# Denki
+# Denki 2.0
+
+**Windows · Prüfung offen.** Bitte die Installationsdatei vorerst nicht ausführen und Windows-Warnungen beachten. [Prüfstand](#virenprüfung) · [Öffentliche Projektübersicht](https://github.com/dcgrosi/dcgrosi/blob/main/Projekte.md)
 
 Der am **01.09.2026** gegründete [GroTeck Hausmeisterservice](https://groteck.de/) ist betrieblicher Ursprung und Auftraggeber der eigenen GroTeck-Projekte.
 
 [![Neueste Version](https://img.shields.io/github/v/release/dcgrosi/Denki-App?label=Version)](https://github.com/dcgrosi/Denki-App/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/dcgrosi/Denki-App/total?label=Downloads)](https://github.com/dcgrosi/Denki-App/releases)
 
-**Denki – lokale, mitlernende KI für Windows.** Erfunden von Dennis C. Großer · GroTeck\
+**Denki 2.0 – lokale, mitlernende KI für Windows.** Erfunden von Dennis C. Großer · GroTeck\
 
 Persönliche Forscherkennung: [ORCID 0009-0001-0727-9505](https://orcid.org/0009-0001-0727-9505).
 Ausgearbeitet mit Kimi, Opus und Luna
 
 Denki merkt sich, was du ihr sagst – aber nur, wenn du „ja“ sagst. Alles bleibt auf deinem PC.
 
-## Download
+## Versionsdaten
 
-**[Denki 2.0 herunterladen](https://github.com/dcgrosi/Denki-App/releases/latest)** · Windows 10 oder 11 (64 Bit)
+**[Versionshinweise zu Denki 2.0](https://github.com/dcgrosi/Denki-App/releases/latest)** · Windows 10 oder 11 (64 Bit)
 
 | Datei | Größe | SHA-256 |
 | --- | --- | --- |
 | `Denki-Installation-2.exe` | ca. 23 MB | `505e8157e383e3829d8127891e71088aac7a2c4a8b0a401d18303f695259ba30` |
 
-## Installation
-
-1. `Denki-Installation-2.exe` herunterladen und starten
-2. Falls Windows warnt („Unbekannter Herausgeber“): „Weitere Informationen“ → „Trotzdem ausführen“
-3. Denki liegt danach auf dem Desktop
-4. Beim ersten Start fragt Denki nach deinem Namen
-
 ## Virenprüfung
 
-[VirusTotal-Bericht](https://www.virustotal.com/gui/file/505e8157e383e3829d8127891e71088aac7a2c4a8b0a401d18303f695259ba30)
+Am 29.12.2026 wurde der [VirusTotal-Bericht](https://www.virustotal.com/gui/file/505e8157e383e3829d8127891e71088aac7a2c4a8b0a401d18303f695259ba30) mit der von [GitHub für Version 2.0](https://github.com/dcgrosi/Denki-App/releases/tag/v2.0) angegebenen SHA-256-Prüfsumme abgeglichen. Die Kennungen stimmen überein.
 
-Stand 02.10.2026: 2 von 71 Scannern melden einen Verdacht (Trapmine, Zillya). Microsoft Defender
-und die anderen großen Scanner melden nichts. Solche Einzelmeldungen sind bei Python-Programmen,
-die mit PyInstaller gepackt sind, häufig Fehlalarme.
+Die Analyse vom 17.10.2026 weist zwei Meldungen bei 54 Anbietern aus (Trapmine und Zillya). Der frühere Vermerk vom 02.10.2026 bezog sich auf 71 Anbieter. Die Ursache bleibt offen. Ein neuer Scan und eine abschließende Bewertung stehen aus.
 
 ## Sprachmodell (freiwillig)
 
