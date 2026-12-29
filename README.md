@@ -4,6 +4,8 @@
 [![Downloads](https://img.shields.io/github/downloads/dcgrosi/Denki-App/total?label=Downloads)](https://github.com/dcgrosi/Denki-App/releases)
 
 **Denki – lokale, mitlernende KI für Windows.** Erfunden von Dennis C. Großer · GroTeck\
+
+Persönliche Forscherkennung: [ORCID 0009-0001-0727-9505](https://orcid.org/0009-0001-0727-9505).
 Ausgearbeitet mit Kimi, Opus und Luna
 
 Denki merkt sich, was du ihr sagst – aber nur, wenn du „ja“ sagst. Alles bleibt auf deinem PC.
@@ -71,3 +73,7 @@ Kostenlos und ohne Gewähr. Nutzung auf eigene Verantwortung.
 ## Android-App (LUNA stage0–3)
 
 Im Ordner [`android/`](android/) liegt das native Android-Projekt (Kotlin, Gradle): GroCode-Interpreter, Luna-Dialog, Winzling, Golden Tests. Bau über `.github/workflows/android-apk.yml` oder lokal mit `android/tools/setup-build.sh`. Siehe [android/README.md](android/README.md).
+
+Persönliche Forscherkennung: [ORCID 0009-0001-0727-9505](https://orcid.org/0009-0001-0727-9505).
+
+29.12.2026	ORCID-Zuordnung ergänzt; Originalinhalt erhalten	Navi	GroTeck	Denki-App
