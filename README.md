@@ -1,13 +1,12 @@
-# Denki 2.0
+# Denki
 
 **Windows · Prüfung offen.** Bitte die Installationsdatei vorerst nicht ausführen und Windows-Warnungen beachten. [Prüfstand](#virenprüfung) · [Öffentliche Projektübersicht](https://github.com/dcgrosi/dcgrosi/blob/main/Projekte.md)
 
 Der am **01.09.2026** gegründete [GroTeck Hausmeisterservice](https://groteck.de/) ist betrieblicher Ursprung und Auftraggeber der eigenen GroTeck-Projekte.
 
-[![Neueste Version](https://img.shields.io/github/v/release/dcgrosi/Denki-App?label=Version)](https://github.com/dcgrosi/Denki-App/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/dcgrosi/Denki-App/total?label=Downloads)](https://github.com/dcgrosi/Denki-App/releases)
 
-**Denki 2.0 – lokale, mitlernende KI für Windows.** Erfunden von Dennis C. Großer · GroTeck\
+**Denki – lokale, mitlernende KI für Windows.** Erfunden von Dennis C. Großer · GroTeck\
 
 Persönliche Forscherkennung: [ORCID 0009-0001-0727-9505](https://orcid.org/0009-0001-0727-9505).
 Ausgearbeitet mit Kimi, Opus und Luna
@@ -71,4 +70,4 @@ Im Ordner [`android/`](android/) liegt das native Android-Projekt (Kotlin, Gradl
 
 Persönliche Forscherkennung: [ORCID 0009-0001-0727-9505](https://orcid.org/0009-0001-0727-9505).
 
-29.12.2026	ORCID-Zuordnung ergänzt; Originalinhalt erhalten	Navi	GroTeck	Denki-App
+29.12.2026	Anzeigename bereinigt; Sicherheitsprüfung offen	ChatGPT	GroTeck	Denki-App
