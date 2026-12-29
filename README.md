@@ -4,7 +4,7 @@
 
 Der am **01.09.2026** gegründete [GroTeck Hausmeisterservice](https://groteck.de/) ist betrieblicher Ursprung und Auftraggeber der eigenen GroTeck-Projekte.
 
-[![Downloads](https://img.shields.io/github/downloads/dcgrosi/Denki-App/total?label=Downloads)](https://github.com/dcgrosi/Denki-App/releases)
+[![Herunterladungen](https://img.shields.io/github/downloads/dcgrosi/Denki-App/total?label=Herunterladungen)](https://github.com/dcgrosi/Denki-App/releases)
 
 **Denki – lokale, mitlernende KI für Windows.** Erfunden von Dennis C. Großer · GroTeck\
 
@@ -69,7 +69,7 @@ Kostenlos und ohne Gewähr. Nutzung auf eigene Verantwortung.
 
 ## Android-App (LUNA stage0–3)
 
-Im Ordner [`android/`](android/) liegt das native Android-Projekt (Kotlin, Gradle): GroCode-Interpreter, Luna-Dialog, Winzling, Golden Tests. Bau über `.github/workflows/android-apk.yml` oder lokal mit `android/tools/setup-build.sh`. Siehe [android/README.md](android/README.md).
+Im Ordner [`android/`](android/) liegt das native Android-Projekt (Kotlin, Gradle): GroCode-Interpreter, Luna-Dialog, Winzling, Referenztests. Bau über `.github/workflows/android-apk.yml` oder lokal mit `android/tools/setup-build.sh`. Siehe [android/README.md](android/README.md).
 
 Persönliche Forscherkennung: [ORCID 0009-0001-0727-9505](https://orcid.org/0009-0001-0727-9505).
 
