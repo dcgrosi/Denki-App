@@ -8,6 +8,8 @@
 Persönliche Forscherkennung: [ORCID 0009-0001-0727-9505](https://orcid.org/0009-0001-0727-9505).
 Ausgearbeitet mit Kimi, Opus und Luna
 
+**Herkunft:** Die Denki-App gehört zum GroTeck-Projektweg und geht auf den GroTeck-Hausmeisterservice als betrieblichen Ausgangspunkt zurück. Die technische Umsetzung ist eigenständig, nicht die Herkunft.
+
 Denki merkt sich, was du ihr sagst – aber nur, wenn du „ja“ sagst. Alles bleibt auf deinem PC.
 
 ## Download
