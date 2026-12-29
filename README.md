@@ -9,6 +9,9 @@ Der am **01.09.2026** gegründete [GroTeck Hausmeisterservice](https://groteck.d
 **Denki – lokale, mitlernende KI für Windows.** Erfunden von Dennis C. Großer · GroTeck\
 
 Persönliche Forscherkennung: [ORCID 0009-0001-0727-9505](https://orcid.org/0009-0001-0727-9505).
+
+![GroTeck – DenKi](GroTeck-Vorschau.png)
+
 Ausgearbeitet mit Kimi, Opus und Luna
 
 Denki merkt sich, was du ihr sagst – aber nur, wenn du „ja“ sagst. Alles bleibt auf deinem PC.
