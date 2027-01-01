@@ -6,12 +6,12 @@ Dennis hat ausdrücklich nur den GroCode-Abgleich und seine Anwendung in der Han
 
 Gelesene Drive-Originale, alle unverändert:
 
-- [Luna R55](https://docs.google.com/document/d/1z8X_iTVsd_n_acd_m_urcProZGOFIZsTAoXtsv3E1fk/edit): Originalübersetzer und Handy-Interpreter gegen Band 3 prüfen, eine vorhandene Anweisung mit gleichem Ergebnis vergleichen, danach modulweise vorgehen.
-- [Die Bibel – Band 3: Die Sprache GroCode](https://docs.google.com/document/d/1zOCN5KEPEZnNN16NezDdfUwdDg2xdmXz/edit?usp=drivesdk), SHA-256 `63141593d913fb57331701628ba9af0e61448af2a8067ca3d216ff54f6de804f`.
-- [GroCode-Interpreter 2026-12-09](https://drive.google.com/file/d/1eeQXLM_Drqec3yqaEP9YjZShGzfRIiSv/view?usp=drivesdk), SHA-256 `d23aed69f19936957460a04505d1742c60e2719b5bf5d173e38eca743dc5f540`.
-- [GroCode-Übersetzer v3](https://drive.google.com/file/d/126LO_dnA3KQ9Kr0wKUP4wqT4C3GB0S8t/view?usp=drivesdk), SHA-256 `56be8db8bc55d2b8e5b10ca8fdac46cddb0eee7e69d6d32e429b6dbc77b0138c`.
-- [GroCode-Android-Probe.zip](https://drive.google.com/file/d/1YapYtjhpOOFWVPlch9raa9CC_LfMh1oX/view?usp=drivesdk) mit `Modulwahl.gro`, SHA-256 der Programmdatei `ec8a97d0aa054e7e25a8df205fc7abc265cdbce2ed6780c32bcd1b20cb7a213c`.
-- [Luna-Handy-App v3](https://drive.google.com/file/d/1SopCyEbW_tVZqroa0axYo8A3BpC3gjAM/view?usp=drivesdk), SHA-256 `05385c6c576dbb97d474fc4392b7d6961719d2dd6df6287ab00d79f3c4001edb`.
+- Luna R55 (interner Originalbeleg; nicht öffentlich): Originalübersetzer und Handy-Interpreter gegen Band 3 prüfen, eine vorhandene Anweisung mit gleichem Ergebnis vergleichen, danach modulweise vorgehen.
+- Die Bibel – Band 3: Die Sprache GroCode (interner Originalbeleg; nicht öffentlich), SHA-256 `63141593d913fb57331701628ba9af0e61448af2a8067ca3d216ff54f6de804f`.
+- GroCode-Interpreter 2026-12-09 (interner Originalbeleg; nicht öffentlich), SHA-256 `d23aed69f19936957460a04505d1742c60e2719b5bf5d173e38eca743dc5f540`.
+- GroCode-Übersetzer v3 (interner Originalbeleg; nicht öffentlich), SHA-256 `56be8db8bc55d2b8e5b10ca8fdac46cddb0eee7e69d6d32e429b6dbc77b0138c`.
+- GroCode-Android-Probe.zip (interner Originalbeleg; nicht öffentlich) mit `Modulwahl.gro`, SHA-256 der Programmdatei `ec8a97d0aa054e7e25a8df205fc7abc265cdbce2ed6780c32bcd1b20cb7a213c`.
+- Luna-Handy-App v3 (interner Originalbeleg; nicht öffentlich), SHA-256 `05385c6c576dbb97d474fc4392b7d6961719d2dd6df6287ab00d79f3c4001edb`.
 
 ## Referenzabgleich
 
@@ -69,3 +69,6 @@ Der gelesene GroCode-Interpreter hat keinen eingebauten Dauer-Speicher für Vari
 - Die JVM-Tests prüfen Interpreter und SQLite über JDBC, nicht den Android-`SQLiteDatabase`-Adapter und nicht die Activity auf einem Gerät.
 - Auf dem Testhandy noch prüfen: Beispiel ausführen, einen GroFehler auslösen, App neu starten und den letzten Lauf im Dialog wiederfinden.
 - Am vorhandenen Dialog und an den anderen Modulen wurde für diesen Auftrag nichts geändert.
+
+
+Öffentlicher Anschluss: [Android-Prüfstand und vorhandene Stufen](../README.md). Dieser Weg ersetzt nicht den Zugriff auf die internen Originalbelege.

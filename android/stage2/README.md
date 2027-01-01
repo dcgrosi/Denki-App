@@ -2,7 +2,7 @@
 
 ## Quelle und Abgrenzung
 
-Visuelle Vorlage ist der Drive-Screenshot [Luna_1-29_Originaloberflaeche_Test.png](https://drive.google.com/file/d/1Tvj_flhUbeG114NW7E79L1CNScnaR53g/view?usp=drivesdk), 1200 × 760 Pixel, SHA-256 `9b9fefba91160009e117d95ed97810c5a17220a098cdde3f5ea35c3bc51fd5a4`.
+Visuelle Vorlage ist der Drive-Screenshot Luna_1-29_Originaloberflaeche_Test.png (interner Originalbeleg; nicht öffentlich), 1200 × 760 Pixel, SHA-256 `9b9fefba91160009e117d95ed97810c5a17220a098cdde3f5ea35c3bc51fd5a4`.
 
 In den geprüften Paketen `Luna-Modulgrund-01.zip`, `Luna-Handy-App-Zusammengebaut-2026-12-18-v3.zip` und `GroCode-Android-Probe.zip` war kein Quelltext dieser 1.29-Ansicht. Die Android-Oberfläche ist deshalb eine neue native Nachbildung, nicht eine Übernahme des Original-Codes. Drive-Originale wurden nicht verändert.
 
@@ -42,9 +42,9 @@ In den geprüften Paketen `Luna-Modulgrund-01.zip`, `Luna-Handy-App-Zusammengeba
 
 ## Layoutkorrektur 1 – Netzbefragung und Handy-Rückmeldung
 
-Vor der Korrektur wurde das Beziehungsnetzwerk entsprechend der [Frageleiter N3](https://docs.google.com/document/d/1aZi1pLvVW8OLfZc6O_WNlmOn6QQCyJt1/edit?usp=drivesdk) als Quellenarbeit befragt: Warum fehlt „Senden“, muss das so sein, ist eine andere Anordnung belegt, und wo steht das? Das Netzwerk wurde nicht als selbständig antwortende Instanz behandelt.
+Vor der Korrektur wurde das Beziehungsnetzwerk entsprechend der Frageleiter N3 (interner Originalbeleg; nicht öffentlich) als Quellenarbeit befragt: Warum fehlt „Senden“, muss das so sein, ist eine andere Anordnung belegt, und wo steht das? Das Netzwerk wurde nicht als selbständig antwortende Instanz behandelt.
 
-Die [Originalquelle `Luna-1.29-TEST.py`](https://drive.google.com/file/d/17MAI81ZwSPl2elsOF6HNTHDf5SuqEW3H/view?usp=drivesdk) wurde unverändert gelesen und per MD5 `04a762a7800af0c9726cb7d10a2cfc6e` geprüft. Zeilen 13155–13178 nennen ausdrücklich „Feld · Diktieren · Foto · Senden“. Zeilen 13112–13127 sehen eigene untere Bereiche für Navigation, Eingabe und Entscheidungs-Tresen vor. Das Original ist mit 1200 × 760 und einer Mindestgröße von 960 × 600 nur für Desktop angelegt; eine schmale Handy-Regel enthält es nicht. „Senden“ zu entfernen oder die Eingabe über den Chat zu legen, ist daher keine belegte Vorgabe.
+Die Originalquelle `Luna-1.29-TEST.py` (interner Originalbeleg; nicht öffentlich) wurde unverändert gelesen und per MD5 `04a762a7800af0c9726cb7d10a2cfc6e` geprüft. Zeilen 13155–13178 nennen ausdrücklich „Feld · Diktieren · Foto · Senden“. Zeilen 13112–13127 sehen eigene untere Bereiche für Navigation, Eingabe und Entscheidungs-Tresen vor. Das Original ist mit 1200 × 760 und einer Mindestgröße von 960 × 600 nur für Desktop angelegt; eine schmale Handy-Regel enthält es nicht. „Senden“ zu entfernen oder die Eingabe über den Chat zu legen, ist daher keine belegte Vorgabe.
 
 Ein zuvor hochgeladener Handy-Screenshot bestätigte Start und Chat der ersten nativen APK, zeigte aber einen nicht sichtbaren „Senden“-Button und einen unten abgeschnittenen Chatbereich. Die Korrektur enthält:
 
@@ -70,3 +70,6 @@ Die Layoutkorrektur 1 auf demselben Testhandy installieren und prüfen, ob „Se
 ## Nachtrag Stufe 3
 
 Der zwischenzeitlich von Dennis bestätigte Handy-Nachweis der Layoutkorrektur und der später beauftragte GroCode-Teilumfang stehen nicht mehr aus. GroCode ist in `stage3/README.md` dokumentiert. Der Dialogfehler, Kugel, Winzling, Lernen und Modulimport bleiben offen.
+
+
+Öffentlicher Anschluss: [Android-Prüfstand und vorhandene Stufen](../README.md). Dieser Weg ersetzt nicht den Zugriff auf die internen Originalbelege.
